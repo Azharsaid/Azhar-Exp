@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azhar Financials</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="authView" class="auth-shell">
+    <div class="auth-card glow-frame">
+      <div class="brand-line">
+        <span class="brand-icon">💰</span>
+        <div>
+          <h1>Azhar Financials</h1>
+          <p class="muted">Your smart personal finance hub.</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="tab-btn active" type="button">Login</button>
+        <button id="tabRegister" class="tab-btn" type="button">Create account</button>
+      </div>
+
+      <div id="authMessage" class="message-box"></div>
+
+      <form id="loginForm" class="auth-form">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" placeholder="name@email.com" required />
+
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" placeholder="Password" required />
+
+        <div class="auth-options">
+          <label class="check-row">
+            <input id="rememberMe" type="checkbox" />
+            <span>Remember me</span>
+          </label>
+
+          <label class="check-row">
+            <input id="showLoginPassword" type="checkbox" />
+            <span>Show password</span>
+          </label>
+        </div>
+
+        <button class="primary-btn full-btn" type="submit">Login</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <label for="registerUsername">Username</label>
+        <input id="registerUsername" type="text" placeholder="Your name" required />
+
+        <label for="registerEmail">Email</label>
+        <input id="registerEmail" type="email" placeholder="name@email.com" required />
+
+        <label for="registerPassword">Password</label>
+        <input id="registerPassword" type="password" placeholder="At least 6 characters" required />
+
+        <div class="auth-options">
+          <label class="check-row">
+            <input id="showRegisterPassword" type="checkbox" />
+            <span>Show password</span>
+          </label>
+        </div>
+
+        <button class="primary-btn full-btn" type="submit">Create account</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar glow-frame">
+      <div class="sidebar-brand">
+        <div class="brand-mark">💰</div>
+        <div>
+          <h2>Azhar Financials</h2>
+          <p id="userDisplay" class="sidebar-user">Welcome</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-page="dashboardPage" type="button">Dashboard</button>
+        <button class="nav-btn" data-page="incomePage" type="button">Income</button>
+        <button class="nav-btn" data-page="expensesPage" type="button">Expenses</button>
+        <button class="nav-btn" data-page="cardsPage" type="button">Credit Cards</button>
+        <button class="nav-btn" data-page="insightsPage" type="button">Insights</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-status">
+          <span class="dot dot-green"></span>
+          <span>Firebase Connected</span>
+        </div>
+        <button id="logoutBtn" class="ghost-btn logout-btn" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p class="muted">A better view of your money, habits, and savings opportunities.</p>
+        </div>
+      </header>
+
+      <div id="appMessage" class="message-box app-message"></div>
+
+      <section id="dashboardPage" class="page active">
+        <div class="stats-grid">
+          <div class="stat-card income glow-frame">
+            <span class="stat-label">Cumulative Income</span>
+            <strong id="totalIncome">0.00</strong>
+          </div>
+
+          <div class="stat-card expense glow-frame">
+            <span class="stat-label">Cumulative Expenses</span>
+            <strong id="totalExpenses">0.00</strong>
+          </div>
+
+          <div class="stat-card balance glow-frame">
+            <span class="stat-label">Balance</span>
+            <strong id="totalBalance">0.00</strong>
+          </div>
+
+          <div class="stat-card card glow-frame">
+            <span class="stat-label">Cash / Credit</span>
+            <strong><span id="cashTotal">0.00</span> / <span id="creditTotal">0.00</span></strong>
+          </div>
+        </div>
+
+        <div class="dashboard-grid first-grid">
+          <div class="panel glow-frame">
+            <div class="panel-head">
+              <h3>Financial Health</h3>
+            </div>
+
+            <div class="health-wrap">
+              <div class="health-ring-shell">
+                <div id="healthRing" class="health-ring">
+                  <div class="health-ring-inner">
+                    <span id="healthScore">0</span>
+                    <small>Score</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="health-metrics">
+                <div class="metric-row">
+                  <span>Savings Rate</span>
+                  <strong id="healthSavingsRate">0%</strong>
+                </div>
+                <div class="metric-row">
+                  <span>Expense Ratio</span>
+                  <strong id="healthExpenseRatio">0%</strong>
+                </div>
+                <div class="metric-row">
+                  <span>Card Utilization</span>
+                  <strong id="healthCardUtilization">0%</strong>
+                </div>
+                <div class="metric-row">
+                  <span>Top Category</span>
+                  <strong id="healthTopCategory">-</strong>
+                </div>
+                <div class="metric-status" id="healthStatus">Start adding data to generate a score.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel glow-frame">
+            <div class="panel-head">
+              <h3>Payment Mix</h3>
+            </div>
+
+            <div class="donut-wrap">
+              <div id="paymentDonut" class="payment-donut">
+                <div class="payment-donut-inner">
+                  <span id="paymentMixTotal">0.00</span>
+                  <small>Total spend</small>
+                </div>
+              </div>
+
+              <div id="paymentLegend" class="legend-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid second-grid">
+          <div class="panel glow-frame">
+            <div class="panel-head">
+              <h3>Expenses by Category</h3>
+            </div>
+            <div id="categoryBars" class="category-bars"></div>
+          </div>
+
+          <div class="panel glow-frame">
+            <div class="panel-head">
+              <h3>Monthly Trend</h3>
+            </div>
+            <div id="monthlyTrend" class="trend-wrap"></div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid third-grid">
+          <div class="panel glow-frame">
+            <div class="panel-head">
+              <h3>Recent Expenses</h3>
+            </div>
+            <div id="recentExpenses" class="list-wrap"></div>
+          </div>
+
+          <div class="panel glow-frame">
+            <div class="panel-head">
+              <h3>Credit Card Snapshot</h3>
+            </div>
+            <div id="cardOverview" class="card-overview-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="incomePage" class="page">
+        <div class="two-col">
+          <div class="panel glow-frame">
+            <div class="panel-head">
+              <h3>Add Monthly Income</h3>
+            </div>
+
+            <form id="incomeForm" class="stack-form">
+              <label for="incomeMonth">Month</label>
+              <input id="incomeMonth" type="month" required />
+
+              <label for="incomeAmount">Amount</label>
+              <input id="incomeAmount" type="number" min="0" step="0.01" placeholder="0.00" required />
+
+              <label for="incomeSource">Source</label>
+              <input id="incomeSource" type="text" placeholder="Salary, bonus, freelance..." />
+
+              <button class="primary-btn" type="submit">Save Income</button>
+            </form>
+          </div>
+
+          <div class="panel glow-frame">
+            <div class="panel-head">
+              <h3>Income Entries</h3>
+            </div>
+            <div id="incomeList" class="list-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="expensesPage" class="page">
+        <div class="two-col">
+          <div class="panel glow-frame">
+            <div class="panel-head">
+              <h3>Add Expense</h3>
+            </div>
+
+            <form id="expenseForm" class="stack-form">
+              <label for="expenseDate">Date</label>
+              <input id="expenseDate" type="date" required />
+
+              <label for="expenseAmount">Amount</label>
+              <input id="expenseAmount" type="number" min="0" step="0.01" placeholder="0.00" required />
+
+              <label for="expenseCategory">Category</label>
+              <select id="expenseCategory" required>
+                <option value="">Select category</option>
+                <option>Housing</option>
+                <option>Food</option>
+                <option>Transport</option>
+                <option>Bills</option>
+                <option>Shopping</option>
+                <option>Entertainment</option>
+                <option>Health</option>
+                <option>Education</option>
+                <option>Family</option>
+                <option>Travel</option>
+                <option>Other</option>
+              </select>
+
+              <label for="expenseMethod">Payment Method</label>
+              <select id="expenseMethod" required>
+                <option value="cash">Cash</option>
+                <option value="credit">Credit Card</option>
+              </select>
+
+              <div id="cardSelectWrap" class="hidden">
+                <label for="expenseCard">Credit Card</label>
+                <select id="expenseCard"></select>
+              </div>
+
+              <label for="expenseNote">Note</label>
+              <input id="expenseNote" type="text" placeholder="Optional note" />
+
+              <button class="primary-btn" type="submit">Save Expense</button>
+            </form>
+          </div>
+
+          <div class="panel glow-frame">
+            <div class="panel-head">
+              <h3>Expense Entries</h3>
+            </div>
+            <div id="expenseList" class="list-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cardsPage" class="page">
+        <div class="two-col">
+          <div class="panel glow-frame">
+            <div class="panel-head">
+              <h3>Add Credit Card</h3>
+            </div>
+
+            <form id="cardForm" class="stack-form">
+              <label for="cardName">Card Name</label>
+              <input id="cardName" type="text" placeholder="Visa Platinum" required />
+
+              <label for="cardLimit">Credit Limit</label>
+              <input id="cardLimit" type="number" min="0" step="0.01" placeholder="0.00" required />
+
+              <label for="cardInitialUsed">Starting Used Amount</label>
+              <input id="cardInitialUsed" type="number" min="0" step="0.01" placeholder="0.00" required />
+
+              <label for="cardDuePercent">Due %</label>
+              <input id="cardDuePercent" type="number" min="0" max="100" step="0.01" placeholder="5" required />
+
+              <label for="cardDueDay">Due Day</label>
+              <input id="cardDueDay" type="number" min="1" max="31" placeholder="15" required />
+
+              <button class="primary-btn" type="submit">Save Card</button>
+            </form>
+          </div>
+
+          <div class="panel glow-frame">
+            <div class="panel-head">
+              <h3>Your Cards</h3>
+            </div>
+            <div id="cardList" class="list-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="insightsPage" class="page">
+        <div class="insights-grid">
+          <div class="panel glow-frame">
+            <div class="panel-head">
+              <h3>Smart Insights</h3>
+            </div>
+            <div id="tipsList" class="tips-list"></div>
+          </div>
+
+          <div class="panel glow-frame">
+            <div class="panel-head">
+              <h3>Action Plan</h3>
+            </div>
+            <div id="actionPlanList" class="tips-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
